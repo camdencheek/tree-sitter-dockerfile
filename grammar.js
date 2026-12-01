@@ -154,12 +154,14 @@ module.exports = grammar({
         optional(
           seq(
             token.immediate("="),
-            field("default",
-                  choice(
-                    $.double_quoted_string,
-                    $.single_quoted_string,
-                    $.unquoted_string
-                  ))
+            optional(
+              field("default",
+                    choice(
+                      $.double_quoted_string,
+                      $.single_quoted_string,
+                      $.unquoted_string
+                    ))
+            )
           )
         )
       ),

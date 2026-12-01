@@ -678,25 +678,33 @@
                   }
                 },
                 {
-                  "type": "FIELD",
-                  "name": "default",
-                  "content": {
-                    "type": "CHOICE",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "double_quoted_string"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "single_quoted_string"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "unquoted_string"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "default",
+                      "content": {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "double_quoted_string"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "single_quoted_string"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "unquoted_string"
+                          }
+                        ]
                       }
-                    ]
-                  }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
                 }
               ]
             },
