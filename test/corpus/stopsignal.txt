@@ -20,6 +20,32 @@ STOPSIGNAL SIGKILL
 (source_file
 	(stopsignal_instruction))
 
+==================
+Real-time signal names
+==================
+
+STOPSIGNAL SIGRTMIN+3
+STOPSIGNAL SIGRTMAX-2
+
+---
+
+(source_file
+  (stopsignal_instruction)
+  (stopsignal_instruction))
+
+==================
+Real-time signal offset with an expansion
+==================
+
+STOPSIGNAL SIGRTMAX-${OFFSET}
+
+---
+
+(source_file
+  (stopsignal_instruction
+    (expansion
+      (variable))))
+
 =========================================================
 Signal value with expansions
 =========================================================
