@@ -176,7 +176,11 @@ module.exports = grammar({
     _stopsignal_value: ($) =>
       seq(
         choice(/[A-Z0-9]+/, $.expansion),
-        repeat(choice(token.immediate(/[A-Z0-9]+/), $._immediate_expansion))
+        repeat(choice(token.immediate(/[A-Z0-9]+/), $._immediate_expansion)),
+        optional(seq(
+          token.immediate(/[+-]/),
+          repeat1(choice(token.immediate(/[0-9]+/), $._immediate_expansion))
+        ))
       ),
 
     healthcheck_instruction: ($) =>
